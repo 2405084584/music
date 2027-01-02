@@ -55,7 +55,10 @@
 | 64+ | `src/stores/useAppViewStore.ts` |
 | 64+ | `src/stores/useAudioSettingsStore.ts` |
 | 64+ | `src/stores/useOnlineProviderAccountStore.ts` |
+| 64+ | `src/stores/useVisualizerSettingsStore.ts` |
 | 64+ | `src/types/hifi.ts` |
+| 64+ | `src/utils/colorMix.ts` |
+| 64+ | `src/utils/lyrics/parserCore.ts` |
 | 64+ | `src/utils/lyrics/renderHints.ts` |
 | 32+ | `dev/probes/definition.ts` |
 | 32+ | `src/components/app/playback/currentSong.ts` |
@@ -74,6 +77,7 @@
 | 32+ | `src/components/visualizer/tuningDefinition.ts` |
 | 32+ | `src/components/visualizer/tuningRegistry.ts` |
 | 32+ | `src/components/visualizer/visualizerSeedHash.ts` |
+| 32+ | `src/components/visualizer/wordColoring.ts` |
 | 32+ | `src/components/wall/layout.ts` |
 | 32+ | `src/components/wall/wallSlots.ts` |
 | 32+ | `src/hooks/useReducedMotionFor.ts` |
@@ -98,19 +102,17 @@
 | 32+ | `src/stores/usePlayerChromeSettingsStore.ts` |
 | 32+ | `src/stores/useSettingsModalStore.ts` |
 | 32+ | `src/stores/useThemeSettingsStore.ts` |
-| 32+ | `src/stores/useVisualizerSettingsStore.ts` |
 | 32+ | `src/types/foliaPlaylist.ts` |
 | 32+ | `src/types/localLibrary.ts` |
 | 32+ | `src/types/navidrome.ts` |
 | 32+ | `src/types/remoteControl.ts` |
-| 32+ | `src/utils/colorMix.ts` |
 | 32+ | `src/utils/coverUrl.ts` |
 | 32+ | `src/utils/fontStacks.ts` |
 | 32+ | `src/utils/lyricRenderQuality.ts` |
 | 32+ | `src/utils/lyrics/graphemeTiming.ts` |
 | 32+ | `src/utils/lyrics/lyricSources.ts` |
-| 32+ | `src/utils/lyrics/parserCore.ts` |
 | 32+ | `test/component/fixtures.ts` |
+| 32+ | `test/formal/explorer.ts` |
 
 ## 动态注册点
 
@@ -287,12 +289,14 @@
 
 ### `src/components/visualizer/registry.tsx`
 
+- `src/components/visualizer/bit/entry.tsx`
 - `src/components/visualizer/cadenza/entry.tsx`
 - `src/components/visualizer/cappella/entry.tsx`
 - `src/components/visualizer/claddagh/entry.tsx`
 - `src/components/visualizer/classic/entry.tsx`
 - `src/components/visualizer/diorama/entry.tsx`
 - `src/components/visualizer/fume/entry.tsx`
+- `src/components/visualizer/glacial/entry.tsx`
 - `src/components/visualizer/hanabi/entry.tsx`
 - `src/components/visualizer/lumiere/entry.tsx`
 - `src/components/visualizer/machi/entry.tsx`
@@ -315,12 +319,14 @@
 - `src/components/visualizer/backgrounds/nomand/tuning.ts`
 - `src/components/visualizer/backgrounds/sora/tuning.ts`
 - `src/components/visualizer/backgrounds/url/settings.ts`
+- `src/components/visualizer/bit/tuning.ts`
 - `src/components/visualizer/cadenza/tuning.ts`
 - `src/components/visualizer/cappella/tuning.ts`
 - `src/components/visualizer/claddagh/tuning.ts`
 - `src/components/visualizer/classic/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
+- `src/components/visualizer/glacial/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`
 - `src/components/visualizer/machi/tuning.ts`
@@ -343,12 +349,14 @@
 
 ### `test/unit/visualizer/tuningBundleTransport.test.ts`
 
+- `src/components/visualizer/bit/tuning.ts`
 - `src/components/visualizer/cadenza/tuning.ts`
 - `src/components/visualizer/cappella/tuning.ts`
 - `src/components/visualizer/claddagh/tuning.ts`
 - `src/components/visualizer/classic/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
+- `src/components/visualizer/glacial/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`
 - `src/components/visualizer/machi/tuning.ts`

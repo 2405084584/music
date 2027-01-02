@@ -1,4 +1,4 @@
-import type { LyricData, Theme, VisualizerMode } from '@/types';
+import type { LyricData, LyricPaintSettings, Theme, VisualizerMode } from '@/types';
 import type { FoliumPlaybackSnapshot } from './folium/contract';
 import type { VisualizerTuningBundle } from '@/components/visualizer/tuningRegistry';
 
@@ -362,6 +362,8 @@ export interface ModExportHostState {
     visualizerMode: VisualizerMode | null;
     visualizerTunings: VisualizerTuningBundle | null;
     theme: Theme | null;
+    isDaylight?: boolean;
+    lyricPaint?: LyricPaintSettings;
     /** `duration`: the song's length in seconds, 0 when unknown; the export window hands it to mod styles. */
     songMeta: { title: string; artist: string; duration: number };
     /** Folium parameter values by scope, so exports render with the user's settings and tunings. */
@@ -467,6 +469,11 @@ export interface ModMarketCategory {
     label: { 'zh-CN': string; en: string };
 }
 
+export interface ModMarketDelistedEntry {
+    id: string;
+    reason: string | null;
+}
+
 export interface ModMarketCatalog {
     version: number | null;
     commit: string | null;
@@ -474,6 +481,8 @@ export interface ModMarketCatalog {
     categories: ModMarketCategory[];
     mods: ModMarketEntry[];
     awesome: ModAwesomeEntry[];
+    /** Delisted market mods listed explicitly in catalog.json (always an array from the main process; absent from an older main process). */
+    delisted?: ModMarketDelistedEntry[];
 }
 
 export type ModMarketCatalogResult =

@@ -272,7 +272,9 @@ export type CommandPaletteNavigationContext = {
     toggleBrowserFullscreen: () => Promise<boolean>;
     toggleRemoteControlWindow: () => Promise<boolean>;
     toggleMainWindowAlwaysOnTop: () => Promise<boolean>;
-    /** Window-level toggles (fullscreen, always-on-top) are meaningless in wallpaper mode. */
+    /** Brings the main window to the front, or hides it when it is the one in use (electron/mainWindowToggle.cjs). */
+    toggleMainWindowVisibility: () => Promise<boolean>;
+    /** Window-level toggles (fullscreen, always-on-top, show/hide) are meaningless in wallpaper mode. */
     isWallpaperMode: boolean;
     /** False on native Wayland, where Electron's always-on-top is silently ignored. */
     isWindowAlwaysOnTopSupported: boolean;
@@ -488,6 +490,7 @@ export type CommandPaletteSettingsContext = {
     openThemeQuickEditor: () => void;
     canOpenThemeQuickEditor: boolean;
     themeGenerationSource: ThemeGenerationSource;
+    canSelectAiThemeSource: () => boolean;
     setThemeGenerationSource: (source: ThemeGenerationSource) => void;
     /** 开头制作人员信息的处理策略；命令只负责在三态之间轮换。 */
     lyricStaffPolicy: LyricStaffPolicy;

@@ -160,6 +160,7 @@ function mountHello(folium, container, ctx) {
 | 把鼠标按键或手势绑成「返回一层」（1.9） | `folium.ui.back()`，返回宿主有没有接 | — | [FoliumUiService](api.md#foliumuiservice)，规范里的「folium.ui.back」 |
 | 读屏幕上的主题、按颜色做主题、把自己的主题盖在歌曲主题上（1.10） | `folium.theme.getCurrent` / `fromColors` / `apply` / `release`，变化看 `theme.overrideChanged` 的 `origin` | 读和 `fromColors` 不需要；`apply`、`release` 需 `theme.write` | [FoliumThemeHelpers](api.md#foliumthemehelpers)，规范里的「folium.theme」 |
 | 替用户切换播放页场景（2.5） | `folium.visualizer.listScenes` / `getScene` / `setScene`，变化看 `visualizer.sceneChanged` 的 `origin` | 读不需要；写需 `visualizer.scene` | [FoliumVisualizerService](api.md#foliumvisualizerservice)，规范里的「场景（2.5）」 |
+| 在歌词动画、舞台图层里跟随宿主的关键词和全曲着色（2.6） | `ctx.lyricColors`，变化时在 `ctx.onChange` 中重读 | 无需额外权限 | [FoliumLyricColors](api.md#foliumlyriccolors)，[示例与旧版兼容](../../mods/README.md#统一歌词着色26) |
 | 读已存下的拍点、鼓点、人声包络，以及实时频段与频谱（2.5） | `folium.analysis.getBeats` / `getDrums` / `getVocalEnvelope`、`folium.audio` | — | [FoliumAnalysisService](api.md#foliumanalysisservice)，规范里的「只读分析与实时音频（2.5）」 |
 | 调用 Omni 还没有的平台专有接口（后备，1.7） | `experimental['platform.raw']`，清单选用 `platform.raw`；`folium.omni` 有的不要用它读 | `platform.<平台>.read`，改动账号的接口另要 `.write` | [FoliumPlatformService](api.md#foliumplatformservice)，规范里的「platform.raw」，`dev/folium/sample-account-console` |
 
@@ -284,7 +285,7 @@ const mount = async (container, ctx) => {
 - 想让用户在 Folia 不在前台时也能按键触发模组的动作，就给一条没有参数的命令标上 `globalShortcut: true`（Folium 1.7）。它会出现在桌面版「设置 → 快捷操作 → 全局快捷键」的命令下拉框里，键由用户按下组合键选定（一般两个以上修饰键），保留组合、重复组合和被别的程序占用的提示都由宿主管。按下时 `run` 拿到空的 `values`，结果不显示，需要反馈就用 `folium.ui.toast`。
 - 不要在 main 入口 `require('electron')` 拿 `globalShortcut` 自己注册，再用 `executeJavaScript` 把动作塞进窗口：那样会绕开宿主的规则，在 Windows 上独占别的程序的组合键，也可能先占走宿主自己的键，让宿主注册失败。`globalShortcut.unregisterAll()` 会把宿主的键一起清掉。
 - 媒体键（播放/暂停、上一首、下一首）由宿主经 Media Session 处理，不要抢。
-- 原生 Wayland 下暂不提供：那里的全局快捷键由桌面环境的快捷键门户接管，宿主交出去的是固定的播放命令整表。
+- 原生 Wayland 下暂不提供：那里的全局快捷键由桌面环境的快捷键门户接管，宿主交出去的是固定的宿主命令整表。
 
 ### 第三方库
 
